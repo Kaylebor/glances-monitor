@@ -32,9 +32,11 @@ machines.
 ## Requirements
 
 - KDE Plasma 6.0 or newer.
-- A Glances 4.x server running in web server mode with REST API v4,
-  e.g. `glances -w` (needs the `fastapi` and `uvicorn` Python packages).
-  The web UI itself is optional: `glances -w --disable-webui` serves only the API.
+- A Glances **4.x or 5.x** server running in web server mode, e.g. `glances -w`
+  (needs the `fastapi` and `uvicorn` Python packages). The widget detects
+  whether the server speaks REST API v4 or v5 by itself, and notices when a
+  server is upgraded while the widget is running. The web UI itself is
+  optional: `glances -w --disable-webui` serves only the API.
 
 ## Installation
 
@@ -58,7 +60,7 @@ on a panel, restart the shell: `plasmashell --replace & disown`.
 
 | Page | Setting | Notes |
 |---|---|---|
-| General | Glances API URL | e.g. `http://192.0.2.10:61208/api/4` |
+| General | Glances API URL | e.g. `http://192.0.2.10:61208`. A trailing `/api/4` or `/api/5` is accepted and only used as a first guess; the page shows which version the server answers |
 | General | Name | empty = the hostname the server reports |
 | General | Dashboard link | optional; shown as a button in the popup |
 | General | Refresh | 2–60 s (default 5) |
@@ -87,6 +89,27 @@ text, so a password there would not be kept safely). Expose the Glances API
 only on a trusted network or VPN, ideally restricted to the machines running
 the widget by a firewall. Glances data includes process lists and command
 lines.
+
+## Development
+
+The differences between the Glances 4 and 5 REST APIs live in one file,
+`package/contents/ui/Glances.js`; the rest of the widget is written against the
+v4 shapes. Tests need only Node:
+
+```sh
+node --test tests/          # detection and v4/v5 normalization, against recorded (anonymised) answers
+```
+
+To check against real servers, run one of each from throwaway environments
+(nothing is installed globally) and point the live check at them:
+
+```sh
+uv venv /tmp/g4 && uv pip install --python /tmp/g4/bin/python 'glances[web]>=4.5,<5'
+uv venv /tmp/g5 && uv pip install --python /tmp/g5/bin/python 'glances[web]>=5,<6'
+/tmp/g4/bin/glances -w -B 127.0.0.1 -p 61204 &
+/tmp/g5/bin/glances -w -B 127.0.0.1 -p 61205 &
+node tests/live.mjs http://127.0.0.1:61204 http://127.0.0.1:61205
+```
 
 ## Limitations
 
