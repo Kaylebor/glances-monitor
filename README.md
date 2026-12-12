@@ -8,6 +8,8 @@ AMPs, coloured by Glances' own alert thresholds.
 One widget instance watches one server; add it several times for several
 machines.
 
+**Links:** [KDE Store](https://store.kde.org/p/2378604/) · [GitHub](https://github.com/Kaylebor/glances-monitor)
+
 ![Popup showing CPU, load, RAM, swap, root file system, sensors and an AMP line](docs/popup.png)
 
 ## Features
