@@ -1,0 +1,30 @@
+{
+ "min1": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "min5": {
+  "decoration": "WARNING",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "min15": {
+  "decoration": "OK_LOG",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "cpucore": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ }
+}

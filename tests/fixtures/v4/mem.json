@@ -1,0 +1,15 @@
+{
+ "total": 32453492736,
+ "available": 18167836672,
+ "percent": 44.0,
+ "used": 14285656064,
+ "free": 10221563904,
+ "active": 8820424704,
+ "inactive": 8504492032,
+ "buffers": 28672,
+ "cached": 9453748224,
+ "shared": 1035587584,
+ "percent_min": 44.0,
+ "percent_max": 44.0,
+ "percent_mean": 44.0
+}

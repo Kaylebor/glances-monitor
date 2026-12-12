@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
+import "Glances.js" as Glances
 
 KCM.SimpleKCM {
     property alias cfg_apiUrl: apiUrl.text
@@ -19,6 +20,30 @@ KCM.SimpleKCM {
         { key: "net", text: i18n("Network rate") }
     ]
 
+    property string detected: ""
+
+    // Looks at the server once the URL stops changing, and says which API version it speaks.
+    function detect() {
+        const url = apiUrl.text;
+        if (url.trim() === "") {
+            detected = "";
+            return;
+        }
+        detected = i18n("Checking…");
+        Glances.detect(Glances.baseUrl(url), Glances.versionHint(url), Glances.fetchJson, function (version) {
+            if (url === apiUrl.text) {
+                detected = version === 0 ? i18n("No Glances API v4 or v5 answers here") : i18n("Glances API v%1 detected", version);
+            }
+        });
+    }
+
+    Timer {
+        id: detectTimer
+        interval: 600
+        onTriggered: detect()
+    }
+    Component.onCompleted: detect()
+
     function hasMetric(key) {
         return cfg_panelMetrics.split(",").indexOf(key) !== -1;
     }
@@ -34,7 +59,15 @@ KCM.SimpleKCM {
         QQC2.TextField {
             id: apiUrl
             Kirigami.FormData.label: i18n("Glances API URL:")
-            placeholderText: "http://host:61208/api/4"
+            placeholderText: "http://host:61208"
+            Layout.fillWidth: true
+            onTextChanged: detectTimer.restart()
+        }
+        QQC2.Label {
+            visible: detected !== ""
+            text: detected
+            opacity: 0.7
+            font: Kirigami.Theme.smallFont
             Layout.fillWidth: true
         }
         QQC2.TextField {

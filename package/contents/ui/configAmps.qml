@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
+import "Glances.js" as Glances
 
 KCM.SimpleKCM {
     id: page
@@ -37,24 +38,21 @@ KCM.SimpleKCM {
 
     function load() {
         status = i18n("Loading…");
-        const xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState !== XMLHttpRequest.DONE) {
+        const base = Glances.baseUrl(cfg_apiUrl);
+        Glances.detect(base, Glances.versionHint(cfg_apiUrl), Glances.fetchJson, function (version) {
+            if (version === 0) {
+                page.status = i18n("No Glances API v4 or v5 at %1", cfg_apiUrl);
                 return;
             }
-            if (xhr.status === 200) {
-                try {
-                    page.serverAmps = JSON.parse(xhr.responseText).map(a => a.name);
-                    page.status = page.serverAmps.length ? "" : i18n("The server defines no AMPs.");
-                } catch (e) {
-                    page.status = String(e);
+            Glances.fetchJson(Glances.apiRoot(base, version) + "/amps", function (httpStatus, body) {
+                if (httpStatus !== 200 || body === null) {
+                    page.status = i18n("Could not read the AMPs from %1 (%2)", cfg_apiUrl, httpStatus === 0 ? i18n("no connection") : "HTTP " + httpStatus);
+                    return;
                 }
-            } else {
-                page.status = i18n("Could not reach %1 (%2)", cfg_apiUrl, xhr.status === 0 ? i18n("no connection") : "HTTP " + xhr.status);
-            }
-        };
-        xhr.open("GET", cfg_apiUrl + "/amps");
-        xhr.send();
+                page.serverAmps = Glances.normalize(version, "amps", body).amps.map(a => a.name);
+                page.status = page.serverAmps.length ? "" : i18n("The server defines no AMPs.");
+            });
+        });
     }
 
     Component.onCompleted: load()

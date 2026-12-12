@@ -1,0 +1,10 @@
+{
+ "os_name": "Linux",
+ "hostname": "example-host",
+ "platform": "64bit",
+ "linux_distro": "Example Linux",
+ "os_version": "6.0.0",
+ "hr_name": "Example Linux 64bit / Linux 6.0.0",
+ "time_since_update": 2.002915187003964,
+ "_levels": {}
+}

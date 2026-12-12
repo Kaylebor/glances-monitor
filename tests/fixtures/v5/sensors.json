@@ -1,0 +1,36 @@
+{
+ "data": [
+  {
+   "label": "AMD TSI Addr 98h",
+   "unit": "C",
+   "value": 85,
+   "warning": 0,
+   "critical": 0,
+   "type": "temperature_core"
+  },
+  {
+   "label": "Composite",
+   "unit": "C",
+   "value": 35,
+   "warning": 83,
+   "critical": 87,
+   "type": "temperature_core"
+  }
+ ],
+ "time_since_update": 2.0345368179987418,
+ "_levels": {
+  "AMD TSI Addr 98h": {
+   "value": {
+    "level": "critical",
+    "prominent": false
+   }
+  },
+  "Composite": {
+   "value": {
+    "level": "ok",
+    "prominent": false
+   }
+  }
+ },
+ "_key": "label"
+}

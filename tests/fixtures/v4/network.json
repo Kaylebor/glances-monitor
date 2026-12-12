@@ -1,0 +1,34 @@
+[
+ {
+  "bytes_sent": 666907,
+  "bytes_recv": 156719,
+  "speed": 1048576000,
+  "key": "interface_name",
+  "interface_name": "eth0",
+  "alias": null,
+  "bytes_all": 823626,
+  "time_since_update": 11.104841709136963,
+  "bytes_recv_gauge": 1139210674,
+  "bytes_recv_rate_per_sec": 14112.0,
+  "bytes_sent_gauge": 175361050,
+  "bytes_sent_rate_per_sec": 60055.0,
+  "bytes_all_gauge": 1314571724,
+  "bytes_all_rate_per_sec": 74168.0
+ },
+ {
+  "bytes_sent": 0,
+  "bytes_recv": 0,
+  "speed": 0,
+  "key": "interface_name",
+  "interface_name": "wg0",
+  "alias": null,
+  "bytes_all": 0,
+  "time_since_update": 11.104841709136963,
+  "bytes_recv_gauge": 37260,
+  "bytes_recv_rate_per_sec": 0.0,
+  "bytes_sent_gauge": 137572,
+  "bytes_sent_rate_per_sec": 0.0,
+  "bytes_all_gauge": 174832,
+  "bytes_all_rate_per_sec": 0.0
+ }
+]

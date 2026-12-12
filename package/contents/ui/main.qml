@@ -4,12 +4,18 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
+import "Glances.js" as Glances
 
 PlasmoidItem {
     id: root
 
     readonly property var cfg: Plasmoid.configuration
-    readonly property string api: cfg.apiUrl.replace(/\/+$/, "")
+    // The URL may or may not end in /api/N; the server decides which API version is used.
+    readonly property string baseUrl: Glances.baseUrl(cfg.apiUrl)
+    readonly property int urlHint: Glances.versionHint(cfg.apiUrl)
+    property int apiVersion: 0          // 0 = not detected yet (or lost: detect again next round)
+    property bool detecting: false
+    onBaseUrlChanged: apiVersion = 0
 
     property bool online: false
     property string lastError: ""
@@ -182,7 +188,7 @@ PlasmoidItem {
 
     // ---------- polling ----------
 
-    function get(path, myRound) {
+    function get(path, myRound, version) {
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function () {
             if (xhr.readyState !== XMLHttpRequest.DONE || myRound !== root.round) {
@@ -190,7 +196,10 @@ PlasmoidItem {
             }
             if (xhr.status === 200) {
                 try {
-                    root.roundData[path] = JSON.parse(xhr.responseText);
+                    const answers = Glances.normalize(version, path, JSON.parse(xhr.responseText));
+                    for (const key of Object.keys(answers)) {
+                        root.roundData[key] = answers[key];
+                    }
                 } catch (e) {
                     root.roundOk = false;
                     root.lastError = path + ": " + e;
@@ -198,13 +207,16 @@ PlasmoidItem {
             } else {
                 root.roundOk = false;
                 root.lastError = path + ": " + (xhr.status === 0 ? i18n("no connection") : "HTTP " + xhr.status);
+                if (xhr.status === 404 && path === "quicklook") {
+                    root.apiVersion = 0;    // the server may have been upgraded: detect again
+                }
             }
             root.pending -= 1;
             if (root.pending === 0) {
                 root.finishRound();
             }
         };
-        xhr.open("GET", api + "/" + path);
+        xhr.open("GET", Glances.apiRoot(baseUrl, version) + "/" + path);
         xhr.send();
     }
 
@@ -226,12 +238,12 @@ PlasmoidItem {
     }
 
     function endpoints() {
-        const e = ["quicklook", "quicklook/views", "mem", "uptime"];
+        const e = [{name: "quicklook", views: true}, {name: "mem", views: false}, {name: "uptime", views: false}];
         if (hostname === "") {
-            e.push("system");
+            e.push({name: "system", views: false});
         }
         if (plugins.length === 0) {
-            e.push("pluginslist");
+            e.push({name: "pluginslist", views: false});
         }
         const want = [
             [cfg.showSwap, "memswap", false],
@@ -246,13 +258,10 @@ PlasmoidItem {
         ];
         for (const [on, plugin, withViews] of want) {
             if (on && has(plugin)) {
-                e.push(plugin);
-                if (withViews) {
-                    e.push(plugin + "/views");
-                }
+                e.push({name: plugin, views: withViews});
             }
         }
-        return e;
+        return Glances.paths(apiVersion, e);
     }
 
     function refresh() {
@@ -263,14 +272,40 @@ PlasmoidItem {
                 lastError = i18n("timeout");
             }
         }
+        if (apiVersion === 0) {
+            detectVersion();
+            return;
+        }
         const list = endpoints();
         round += 1;
         pending = list.length;
         roundOk = true;
         roundData = {};
         for (const p of list) {
-            get(p, round);
+            get(p, round, apiVersion);
         }
+    }
+
+    function detectVersion() {
+        if (detecting) {
+            return;
+        }
+        detecting = true;
+        const forUrl = baseUrl;
+        Glances.detect(forUrl, urlHint, Glances.fetchJson, function (version) {
+            detecting = false;
+            if (forUrl !== baseUrl) {
+                return;             // the URL was edited meanwhile
+            }
+            if (version === 0) {
+                online = false;
+                lastError = i18n("no Glances API v4 or v5 at this address");
+                return;
+            }
+            apiVersion = version;
+            plugins = [];
+            refresh();
+        });
     }
 
     Timer {

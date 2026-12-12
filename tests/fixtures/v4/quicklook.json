@@ -1,0 +1,49 @@
+{
+ "cpu_name": "Example CPU",
+ "cpu_hz_current": 4674709937.5,
+ "cpu_hz": 5053377000.000002,
+ "cpu": 0.0,
+ "percpu": [
+  {
+   "key": "cpu_number",
+   "cpu_number": 0,
+   "total": 100.0,
+   "user": 0.0,
+   "system": 0.0,
+   "idle": 0.0,
+   "nice": 0.0,
+   "iowait": 0.0,
+   "irq": 0.0,
+   "softirq": 0.0,
+   "steal": 0.0,
+   "guest": 0.0,
+   "guest_nice": 0.0,
+   "dpc": null,
+   "interrupt": null
+  },
+  {
+   "key": "cpu_number",
+   "cpu_number": 1,
+   "total": 100.0,
+   "user": 0.0,
+   "system": 0.0,
+   "idle": 0.0,
+   "nice": 0.0,
+   "iowait": 0.0,
+   "irq": 0.0,
+   "softirq": 0.0,
+   "steal": 0.0,
+   "guest": 0.0,
+   "guest_nice": 0.0,
+   "dpc": null,
+   "interrupt": null
+  }
+ ],
+ "mem": 44.0,
+ "swap": 12.8,
+ "cpu_log_core": 16,
+ "cpu_phys_core": 8,
+ "load": 60.0,
+ "gpu_mem": 0,
+ "gpu_proc": 0
+}

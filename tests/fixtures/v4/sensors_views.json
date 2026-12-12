@@ -1,0 +1,104 @@
+{
+ "AMD TSI Addr 98h": {
+  "label": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "unit": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "value": {
+   "decoration": "CRITICAL",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "warning": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "critical": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "type": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "key": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  }
+ },
+ "Composite": {
+  "label": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "unit": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "value": {
+   "decoration": "OK",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "warning": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "critical": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "type": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "key": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  }
+ }
+}

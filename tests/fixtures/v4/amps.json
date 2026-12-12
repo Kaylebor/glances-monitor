@@ -1,0 +1,24 @@
+[
+ {
+  "key": "name",
+  "name": "Dropbox",
+  "result": null,
+  "refresh": 3.0,
+  "timer": 11.326419591903687,
+  "count": 0,
+  "countmin": 1.0,
+  "countmax": null,
+  "regex": true
+ },
+ {
+  "key": "name",
+  "name": "Python",
+  "result": null,
+  "refresh": 3.0,
+  "timer": 11.326356649398804,
+  "count": 0,
+  "countmin": null,
+  "countmax": 20.0,
+  "regex": true
+ }
+]

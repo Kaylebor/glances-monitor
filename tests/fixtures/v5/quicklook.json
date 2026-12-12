@@ -1,0 +1,63 @@
+{
+ "cpu": 83.9,
+ "percpu": [
+  {
+   "cpu_number": 0,
+   "total": 75.9,
+   "level": "warning"
+  },
+  {
+   "cpu_number": 1,
+   "total": 78.8,
+   "level": "warning"
+  }
+ ],
+ "mem": 44.3,
+ "swap": 12.8,
+ "cpu_log_core": 16,
+ "load": 60.0,
+ "cpu_phys_core": 8,
+ "cpu_hz_current": 4624714187,
+ "cpu_hz": 5053377000,
+ "cpu_name": "Example CPU",
+ "gpu_mem": 5.0,
+ "gpu_proc": 1.0,
+ "stats_list": [
+  "cpu",
+  "mem",
+  "load"
+ ],
+ "bar_char": "\u25aa",
+ "max_cpu_display": 4,
+ "percpu_other": {
+  "total": 81.54166666666667,
+  "level": "warning"
+ },
+ "time_since_update": 2.0033161440005642,
+ "_levels": {
+  "cpu": {
+   "level": "warning",
+   "prominent": false
+  },
+  "mem": {
+   "level": "ok",
+   "prominent": false
+  },
+  "swap": {
+   "level": "ok",
+   "prominent": false
+  },
+  "load": {
+   "level": "ok",
+   "prominent": false
+  },
+  "gpu_mem": {
+   "level": "ok",
+   "prominent": false
+  },
+  "gpu_proc": {
+   "level": "ok",
+   "prominent": false
+  }
+ }
+}

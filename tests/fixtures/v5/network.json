@@ -1,0 +1,64 @@
+{
+ "data": [
+  {
+   "interface_name": "eth0",
+   "bytes_recv": 17401.784762953812,
+   "bytes_sent": 118636.1395607361,
+   "bytes_recv_cumul": 1139192848,
+   "bytes_sent_cumul": 175196788,
+   "errors_in": 0.0,
+   "errors_out": 0.0,
+   "dropped_in": 0.0,
+   "dropped_out": 0.0,
+   "bytes_speed_rate_per_sec": 125000000.0,
+   "is_up": true,
+   "hidden": false
+  },
+  {
+   "interface_name": "wg0",
+   "bytes_recv": 0.0,
+   "bytes_sent": 0.0,
+   "bytes_recv_cumul": 37260,
+   "bytes_sent_cumul": 137572,
+   "errors_in": 0.0,
+   "errors_out": 0.0,
+   "dropped_in": 0.0,
+   "dropped_out": 0.0,
+   "bytes_speed_rate_per_sec": 0.0,
+   "is_up": true,
+   "hidden": false
+  }
+ ],
+ "time_since_update": 2.002610679002828,
+ "_levels": {
+  "eth0": {
+   "bytes_recv": {
+    "level": "ok",
+    "prominent": false
+   },
+   "bytes_sent": {
+    "level": "ok",
+    "prominent": false
+   },
+   "errors_in": {
+    "level": "ok",
+    "prominent": false
+   },
+   "errors_out": {
+    "level": "ok",
+    "prominent": false
+   }
+  },
+  "wg0": {
+   "errors_in": {
+    "level": "ok",
+    "prominent": false
+   },
+   "errors_out": {
+    "level": "ok",
+    "prominent": false
+   }
+  }
+ },
+ "_key": "interface_name"
+}

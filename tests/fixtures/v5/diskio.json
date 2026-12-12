@@ -1,0 +1,50 @@
+{
+ "data": [
+  {
+   "disk_name": "sda",
+   "read_count": 0.0,
+   "write_count": 0.9966597804571713,
+   "read_bytes": 0.0,
+   "write_bytes": 6123.477691128861,
+   "read_count_cumul": 1857706,
+   "write_count_cumul": 5268332,
+   "read_bytes_cumul": 83815938048,
+   "write_bytes_cumul": 106636031488,
+   "read_time": 0.0,
+   "write_time": 8.471608133885956,
+   "hidden": false,
+   "read_latency": 0,
+   "write_latency": 8
+  },
+  {
+   "disk_name": "sda",
+   "read_count": 0.0,
+   "write_count": 0.0,
+   "read_bytes": 0.0,
+   "write_bytes": 0.0,
+   "read_count_cumul": 1443,
+   "write_count_cumul": 14,
+   "read_bytes_cumul": 10319872,
+   "write_bytes_cumul": 9728,
+   "read_time": 0.0,
+   "write_time": 0.0,
+   "hidden": false,
+   "read_latency": 0,
+   "write_latency": 0
+  }
+ ],
+ "time_since_update": 2.0067028280027444,
+ "_levels": {
+  "sda": {
+   "read_latency": {
+    "level": "ok",
+    "prominent": false
+   },
+   "write_latency": {
+    "level": "ok",
+    "prominent": false
+   }
+  }
+ },
+ "_key": "disk_name"
+}

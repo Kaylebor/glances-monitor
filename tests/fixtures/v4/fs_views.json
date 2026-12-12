@@ -1,0 +1,132 @@
+{
+ "/": {
+  "device_name": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "fs_type": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "mnt_point": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "options": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "size": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "used": {
+   "decoration": "CAREFUL",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "free": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "percent": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "key": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  }
+ },
+ "/var/tmp": {
+  "device_name": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "fs_type": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "mnt_point": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "options": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "size": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "used": {
+   "decoration": "CAREFUL",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "free": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "percent": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  },
+  "key": {
+   "decoration": "DEFAULT",
+   "optional": false,
+   "additional": false,
+   "splittable": false,
+   "hidden": false
+  }
+ }
+}

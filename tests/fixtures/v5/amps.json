@@ -1,0 +1,42 @@
+{
+ "data": [
+  {
+   "name": "Dropbox",
+   "result": null,
+   "result_float": null,
+   "refresh": 3.0,
+   "timer": 10.55390739440918,
+   "count": 0,
+   "countmin": 1.0,
+   "countmax": null,
+   "regex": true
+  },
+  {
+   "name": "Python",
+   "result": null,
+   "result_float": null,
+   "refresh": 3.0,
+   "timer": 10.5537850856781,
+   "count": 0,
+   "countmin": null,
+   "countmax": 20.0,
+   "regex": true
+  }
+ ],
+ "time_since_update": 2.000480166003399,
+ "_levels": {
+  "Dropbox": {
+   "count": {
+    "level": "critical",
+    "prominent": false
+   }
+  },
+  "Python": {
+   "count": {
+    "level": "ok",
+    "prominent": false
+   }
+  }
+ },
+ "_key": "name"
+}

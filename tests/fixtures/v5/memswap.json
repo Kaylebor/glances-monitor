@@ -1,0 +1,15 @@
+{
+ "total": 49633288192,
+ "used": 6368198656,
+ "free": 43265089536,
+ "percent": 12.8,
+ "sin": 2044.196730076666,
+ "sout": 0.0,
+ "time_since_update": 2.003721041000972,
+ "_levels": {
+  "percent": {
+   "level": "ok",
+   "prominent": true
+  }
+ }
+}

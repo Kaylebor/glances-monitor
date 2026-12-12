@@ -1,0 +1,20 @@
+[
+ {
+  "key": "gpu_id",
+  "gpu_id": "amd0",
+  "name": "Example GPU",
+  "mem": 10,
+  "proc": 0,
+  "temperature": 51,
+  "fan_speed": null
+ },
+ {
+  "key": "gpu_id",
+  "gpu_id": "amd1",
+  "name": "Example iGPU",
+  "mem": 0,
+  "proc": 0,
+  "temperature": 46,
+  "fan_speed": null
+ }
+]

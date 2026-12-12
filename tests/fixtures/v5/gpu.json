@@ -1,0 +1,54 @@
+{
+ "data": [
+  {
+   "gpu_id": "amd0",
+   "name": "Example GPU",
+   "mem": 10,
+   "proc": 8,
+   "temperature": 52,
+   "fan_speed": null,
+   "hide_temperature": true
+  },
+  {
+   "gpu_id": "amd1",
+   "name": "Example iGPU",
+   "mem": 0,
+   "proc": 0,
+   "temperature": 47,
+   "fan_speed": null,
+   "hide_temperature": true
+  }
+ ],
+ "time_since_update": 2.002290821998031,
+ "_levels": {
+  "amd0": {
+   "proc": {
+    "level": "ok",
+    "prominent": true
+   },
+   "mem": {
+    "level": "ok",
+    "prominent": true
+   },
+   "temperature": {
+    "level": "ok",
+    "prominent": false
+   }
+  },
+  "amd1": {
+   "proc": {
+    "level": "ok",
+    "prominent": true
+   },
+   "mem": {
+    "level": "ok",
+    "prominent": true
+   },
+   "temperature": {
+    "level": "ok",
+    "prominent": false
+   }
+  }
+ },
+ "_key": "gpu_id"
+}

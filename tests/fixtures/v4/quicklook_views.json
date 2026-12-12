@@ -1,0 +1,110 @@
+{
+ "cpu_name": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "cpu_hz_current": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "cpu_hz": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "cpu": {
+  "decoration": "OK",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "percpu": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "mem": {
+  "decoration": "OK",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "swap": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "cpu_log_core": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "cpu_phys_core": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "load": {
+  "decoration": "OK",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "gpu_mem": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "gpu_proc": {
+  "decoration": "DEFAULT",
+  "optional": false,
+  "additional": false,
+  "splittable": false,
+  "hidden": false
+ },
+ "list": [
+  "cpu",
+  "mem",
+  "load"
+ ],
+ "percpu_decoration": {
+  "0": "CRITICAL",
+  "1": "CRITICAL",
+  "2": "CRITICAL",
+  "3": "CRITICAL",
+  "4": "CRITICAL",
+  "5": "CRITICAL",
+  "6": "CRITICAL",
+  "7": "CRITICAL",
+  "8": "CRITICAL",
+  "9": "CRITICAL",
+  "10": "CRITICAL",
+  "11": "CRITICAL",
+  "12": "CRITICAL",
+  "13": "CRITICAL",
+  "14": "CRITICAL",
+  "15": "CRITICAL",
+  "other": "CRITICAL"
+ }
+}

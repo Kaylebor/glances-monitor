@@ -1,0 +1,20 @@
+[
+ {
+  "label": "AMD TSI Addr 98h",
+  "unit": "C",
+  "value": 85,
+  "warning": 0,
+  "critical": 0,
+  "type": "temperature_core",
+  "key": "label"
+ },
+ {
+  "label": "Composite",
+  "unit": "C",
+  "value": 35,
+  "warning": 83,
+  "critical": 87,
+  "type": "temperature_core",
+  "key": "label"
+ }
+]

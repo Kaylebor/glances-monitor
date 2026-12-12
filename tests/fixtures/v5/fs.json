@@ -1,0 +1,41 @@
+{
+ "data": [
+  {
+   "mnt_point": "/",
+   "device_name": "/dev/sda",
+   "fs_type": "btrfs",
+   "options": "rw,relatime",
+   "size": 1998250311680,
+   "used": 1094192091136,
+   "free": 900333547520,
+   "percent": 54.9
+  },
+  {
+   "mnt_point": "/var/tmp",
+   "device_name": "/dev/sda",
+   "fs_type": "btrfs",
+   "options": "rw,relatime",
+   "size": 1998250311680,
+   "used": 1094192091136,
+   "free": 900333547520,
+   "percent": 54.9
+  }
+ ],
+ "time_since_update": 2.0193886229972122,
+ "free_space": false,
+ "_levels": {
+  "/": {
+   "percent": {
+    "level": "careful",
+    "prominent": false
+   }
+  },
+  "/var/tmp": {
+   "percent": {
+    "level": "careful",
+    "prominent": false
+   }
+  }
+ },
+ "_key": "mnt_point"
+}
